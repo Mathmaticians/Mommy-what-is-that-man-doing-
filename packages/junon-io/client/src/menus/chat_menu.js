@@ -62,10 +62,11 @@ class ChatMenu extends BaseMenu {
 
     for (var i = 0; i < chatHistory.length; i++) {
       let chat = chatHistory[i]
-      this.createChatEntry("global", chat)
+      this.createChatEntry("global", chat, null, true) // true = loading history, don't count as unread
     }
 
     this.chatHistory["global"].scrollTop = this.chatHistory["global"].scrollHeight
+    this.clearUnreadCount("global")
   }
 
   getTotalMessageCount() {
@@ -249,7 +250,7 @@ class ChatMenu extends BaseMenu {
     tooltip.style.top  = top  + "px"
   }
 
-  createChatEntry(chatGroup, messageObj,prefixList) {
+  createChatEntry(chatGroup, messageObj, prefixList, isHistory = false) {
     const chatHistory = this.chatHistory[chatGroup]
     const wasAtBottom = chatHistory.scrollTop + chatHistory.clientHeight >= chatHistory.scrollHeight - 100
     let chatMessage = document.createElement("div")
@@ -293,7 +294,7 @@ class ChatMenu extends BaseMenu {
       chatHistory.scrollTop = chatHistory.scrollHeight
     }
 
-    if (this.chatGroup !== chatGroup) {
+    if (!isHistory && this.chatGroup !== chatGroup) {
       this.increaseUnreadCount(chatGroup)
     }
   }
